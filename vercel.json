@@ -2,11 +2,6 @@
   "buildCommand": "pip install -r requirements.txt && python manage.py collectstatic --noinput",
   "outputDirectory": "staticfiles",
   "installCommand": "pip install -r requirements.txt",
-  "functions": {
-    "api/*.py": {
-      "runtime": "python3.12"
-    }
-  },
   "rewrites": [
     {
       "source": "/(.*)",
