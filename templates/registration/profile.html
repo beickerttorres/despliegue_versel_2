@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Mi Perfil - Reservas{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-person-circle"></i> Mi Perfil</h5>
+      </div>
+      <div class="card-body">
+        <table class="table table-borderless">
+          <tr>
+            <th>Usuario:</th>
+            <td>{{ profile.user.username }}</td>
+          </tr>
+          <tr>
+            <th>Email:</th>
+            <td>{{ profile.user.email }}</td>
+          </tr>
+          <tr>
+            <th>Rol:</th>
+            <td><span class="badge bg-{% if profile.rol == 'admin' %}danger{% else %}secondary{% endif %}">{{ profile.get_rol_display }}</span></td>
+          </tr>
+          <tr>
+            <th>Miembro desde:</th>
+            <td>{{ profile.user.date_joined|date:"d/m/Y" }}</td>
+          </tr>
+        </table>
+        <a href="{% url 'accounts:profile_edit' %}" class="btn btn-primary">
+          <i class="bi bi-pencil"></i> Editar perfil
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

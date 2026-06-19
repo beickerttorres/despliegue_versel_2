@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - Reservas{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1><i class="bi bi-speedometer2"></i> Dashboard</h1>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-3">
+    <div class="card text-bg-primary">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-list-task"></i> Pendientes</h5>
+        <p class="display-6">{{ tareas_pendientes }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-warning">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-arrow-repeat"></i> En progreso</h5>
+        <p class="display-6">{{ tareas_en_progreso }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-success">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-check-circle"></i> Completadas</h5>
+        <p class="display-6">{{ tareas_completadas }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-info">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-folder"></i> Proyectos</h5>
+        <p class="display-6">{{ total_proyectos }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-bar-chart"></i> Tareas por estado</h5>
+      </div>
+      <div class="card-body">
+        <canvas id="tasksChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-clock"></i> Últimas tareas</h5>
+      </div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          {% for t in ultimas_tareas %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <a href="{% url 'tasks:detail' t.pk %}">{{ t.titulo|truncatechars:30 }}</a>
+            <span class="badge bg-{% if t.estado == 'pendiente' %}primary{% elif t.estado == 'en_progreso' %}warning{% else %}success{% endif %}">
+              {{ t.get_estado_display }}
+            </span>
+          </li>
+          {% empty %}
+          <li class="list-group-item text-muted">No hay tareas aún.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('tasksChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Pendientes', 'En progreso', 'Completadas'],
+    datasets: [{
+      data: [{{ tareas_pendientes }}, {{ tareas_en_progreso }}, {{ tareas_completadas }}],
+      backgroundColor: ['#0d6efd', '#ffc107', '#198754']
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { position: 'bottom' }
+    }
+  }
+});
+</script>
+{% endblock %}
